@@ -1,0 +1,5 @@
+coverage/
+public/assets/
+node_modules/
+dist/
+build/

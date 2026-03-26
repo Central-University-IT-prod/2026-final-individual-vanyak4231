@@ -1,0 +1,863 @@
+/* Страница редактора вопросов */
+.editor-page {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--color-form);
+    padding: var(--spacing-xl);
+    border-radius: 12px;
+    box-shadow: var(--card-box-shadow);
+    border-top: 4px solid var(--color-card-border);
+    position: relative;
+}
+
+.editor-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    pointer-events: none;
+    background-image: none;
+    opacity: 0.4;
+}
+
+.editor-page__header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+    flex-wrap: wrap;
+}
+
+.editor-page__header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--color-accent);
+}
+
+.editor-page__back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: var(--color-input-bg);
+    color: var(--color-accent);
+    cursor: pointer;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+
+.editor-page__back:hover {
+    background: var(--color-border);
+}
+
+.editor-page__actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+}
+
+/* Скрытый input для импорта */
+.editor-hidden-input {
+    display: none;
+}
+
+/* Кнопки импорт/экспорт - стиль как у Save */
+.editor-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border: none;
+    border-radius: var(--radius);
+    background: var(--color-highlight);
+    color: #1a1508;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.editor-action-btn:hover {
+    background: #f5c842;
+}
+
+.editor-action-btn .material-symbols-outlined {
+    font-size: 16px;
+}
+
+/* Сообщения импорта */
+.editor-import-msg {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: 8px;
+    margin-bottom: var(--spacing-md);
+    font-size: 0.85rem;
+    position: relative;
+}
+
+.editor-import-msg--error {
+    background: rgb(220, 38, 38, 8%);
+    border: 1px solid rgb(220, 38, 38, 30%);
+    color: var(--color-danger);
+}
+
+.editor-import-msg--success {
+    background: rgb(22, 163, 74, 8%);
+    border: 1px solid rgb(22, 163, 74, 30%);
+    color: var(--color-success);
+}
+
+.editor-import-msg pre {
+    white-space: pre-wrap;
+    margin: 4px 0 0;
+    font-size: 0.8rem;
+}
+
+.editor-import-msg > button {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    opacity: 0.6;
+    flex-shrink: 0;
+}
+
+.editor-import-msg > button:hover {
+    opacity: 1;
+}
+
+/* Управление наборами */
+.editor-packs {
+    margin-bottom: var(--spacing-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-input-bg);
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    position: relative;
+}
+
+.editor-packs__header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-xs);
+}
+
+.editor-packs__title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-accent);
+}
+
+.editor-packs__add {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: var(--color-highlight);
+    color: var(--color-text);
+    cursor: pointer;
+    transition: filter 0.15s;
+}
+
+.editor-packs__add:hover {
+    filter: brightness(0.9);
+}
+
+.editor-packs__add .material-symbols-outlined {
+    font-size: 16px;
+}
+
+.editor-packs__new {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: var(--spacing-xs);
+}
+
+.editor-packs__name-input {
+    flex: 1;
+    padding: 4px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-form);
+    color: var(--color-accent);
+    font-size: 0.85rem;
+}
+
+.editor-packs__name-input:focus {
+    outline: none;
+    border-color: var(--color-highlight);
+}
+
+.editor-packs__save,
+.editor-packs__cancel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background: transparent;
+    color: var(--color-accent);
+    transition: background 0.15s;
+}
+
+.editor-packs__save:hover {
+    background: rgb(22, 163, 74, 15%);
+    color: var(--color-success);
+}
+
+.editor-packs__cancel:hover {
+    background: rgb(220, 38, 38, 15%);
+    color: var(--color-danger);
+}
+
+.editor-packs__save .material-symbols-outlined,
+.editor-packs__cancel .material-symbols-outlined {
+    font-size: 16px;
+}
+
+.editor-packs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.editor-packs__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    color: var(--color-accent);
+    cursor: pointer;
+    background: var(--color-form);
+    transition: all 0.15s;
+}
+
+.editor-packs__item:hover {
+    border-color: var(--color-highlight);
+}
+
+.editor-packs__item--active {
+    border-color: var(--color-highlight);
+    background: rgb(255, 221, 45, 25%);
+    color: var(--color-text);
+    font-weight: 700;
+    box-shadow: 0 0 0 1px var(--color-highlight);
+}
+
+.editor-packs__item-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+
+.editor-packs__delete {
+    display: flex;
+    align-items: center;
+    border: none;
+    background: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    padding: 0;
+    opacity: 0;
+    transition: all 0.15s;
+}
+
+.editor-packs__item:hover .editor-packs__delete {
+    opacity: 1;
+}
+
+.editor-packs__delete:hover {
+    color: var(--color-danger);
+}
+
+.editor-packs__delete-confirm {
+    display: flex;
+    gap: 2px;
+    font-size: 0.7rem;
+}
+
+.editor-packs__delete-confirm button {
+    padding: 1px 4px;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    background: none;
+    cursor: pointer;
+    font-size: 0.7rem;
+    color: var(--color-accent);
+}
+
+.editor-packs__delete-confirm button:first-child {
+    color: var(--color-danger);
+    border-color: var(--color-danger);
+}
+
+/* Reset */
+.editor-reset-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: var(--color-input-bg);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.editor-reset-btn:hover {
+    background: rgb(220, 38, 38, 15%);
+    color: var(--color-danger);
+}
+
+.editor-reset-confirm {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: 0.85rem;
+    color: var(--color-danger);
+    font-weight: 600;
+}
+
+.editor-reset-yes,
+.editor-reset-no {
+    padding: 2px 8px;
+    border: 1px solid;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: none;
+}
+
+.editor-reset-yes {
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+}
+
+.editor-reset-yes:hover {
+    background: var(--color-danger);
+    color: #fff;
+}
+
+.editor-reset-no {
+    border-color: var(--color-border);
+    color: var(--color-text-muted);
+}
+
+/* Save */
+.editor-save-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border: none;
+    border-radius: var(--radius);
+    background: var(--color-highlight);
+    color: #1a1508;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.editor-save-btn:hover {
+    background: #f5c842;
+}
+
+.editor-save-btn--saved {
+    background: var(--color-success);
+    color: #fff;
+}
+
+.editor-save-btn .material-symbols-outlined {
+    font-size: 1rem;
+}
+
+/* Табы */
+.editor-tabs {
+    display: flex;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+}
+
+.editor-tab {
+    flex: 1;
+    padding: var(--spacing-sm);
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    background: var(--color-input-bg);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.editor-tab:hover {
+    border-color: var(--color-border);
+    color: var(--color-accent);
+}
+
+.editor-tab--active {
+    border-color: var(--color-highlight);
+    background: rgb(255, 221, 45, 12%);
+    color: var(--color-accent);
+}
+
+.editor-content {
+    position: relative;
+}
+
+/* Раунд */
+.round-editor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.round-editor__info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    padding: var(--spacing-xs) 0;
+}
+
+/* Тема */
+.editor-theme {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.15s;
+}
+
+.editor-theme:hover {
+    border-color: var(--color-highlight);
+}
+
+.editor-theme__header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-input-bg);
+    cursor: pointer;
+    user-select: none;
+}
+
+.editor-theme__chevron {
+    font-size: 1.2rem;
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+    transition: transform 0.2s;
+}
+
+.editor-theme__chevron--open {
+    transform: rotate(90deg);
+}
+
+.editor-theme__name {
+    flex: 1;
+    padding: 4px 8px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--color-accent);
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: border-color 0.15s;
+}
+
+.editor-theme__name:focus {
+    outline: none;
+    border-color: var(--color-highlight);
+    background: var(--color-form);
+}
+
+.editor-theme__count {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.editor-theme__remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    flex-shrink: 0;
+}
+
+.editor-theme__remove:hover {
+    background: rgb(220, 38, 38, 15%);
+    color: var(--color-danger);
+}
+
+.editor-theme__remove .material-symbols-outlined {
+    font-size: 1rem;
+}
+
+/* Accordion body */
+.editor-theme__body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.25s ease;
+}
+
+.editor-theme__body--open {
+    grid-template-rows: 1fr;
+}
+
+.editor-theme__body > .editor-theme__body__inner {
+    overflow: hidden;
+}
+
+/* Список вопросов */
+.editor-theme__questions {
+    padding: var(--spacing-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.editor-question {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: flex-start;
+}
+
+.editor-question--special {
+    padding: var(--spacing-sm);
+    border: 1px solid var(--color-highlight);
+    border-radius: var(--radius);
+}
+
+.editor-question__value {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 32px;
+    background: var(--color-highlight);
+    color: #1a1508;
+    border-radius: 4px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+.editor-question__fields {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.editor-question__text {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-form);
+    color: var(--color-accent);
+    font-size: 0.9rem;
+    resize: vertical;
+    min-height: 36px;
+    font-family: inherit;
+    transition: border-color 0.15s;
+}
+
+.editor-question__text:focus {
+    outline: none;
+    border-color: var(--color-highlight);
+}
+
+.editor-question__answer {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-form);
+    color: var(--color-success);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: border-color 0.15s;
+}
+
+.editor-question__answer:focus {
+    outline: none;
+    border-color: var(--color-success);
+}
+
+.editor-question__answer::placeholder {
+    color: var(--color-text-muted);
+    font-weight: 400;
+}
+
+/* Поле выбора картинки-подсказки */
+.editor-question__image-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.editor-question__image-select {
+    flex: 1;
+    padding: 4px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-form);
+    color: var(--color-accent);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.editor-question__image-select:focus {
+    outline: none;
+    border-color: var(--color-highlight);
+}
+
+.editor-question__image-preview {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    border-radius: 4px;
+    border: 1px solid var(--color-border);
+    background: var(--color-input-bg);
+}
+
+.editor-question__remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+.editor-question__remove:hover {
+    background: rgb(220, 38, 38, 15%);
+    color: var(--color-danger);
+}
+
+.editor-question__remove .material-symbols-outlined {
+    font-size: 0.9rem;
+}
+
+/* Кнопка добавления */
+.editor-add-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    width: 100%;
+    padding: var(--spacing-sm);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius);
+    background: none;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.editor-add-btn:hover {
+    border-color: var(--color-highlight);
+    color: var(--color-accent);
+    background: rgb(255, 221, 45, 5%);
+}
+
+.editor-add-btn--sm {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 0.8rem;
+}
+
+.editor-add-btn .material-symbols-outlined {
+    font-size: 1rem;
+    color: #000;
+}
+
+/* Спецвопросы */
+.special-editor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+.special-editor__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.special-editor__title {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--color-accent);
+}
+
+.special-editor__title .material-symbols-outlined {
+    color: var(--color-highlight);
+}
+
+.special-editor__round {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-input-bg);
+    margin-bottom: var(--spacing-xs);
+    transition: border-color 0.15s;
+}
+
+.special-editor__round:hover {
+    border-color: var(--color-highlight);
+}
+
+.special-editor__round-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #000;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+[data-theme="dark"] .special-editor__round-label {
+    color: #fff;
+}
+
+/* Финал */
+.final-editor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.editor-final-theme {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    transition: border-color 0.15s;
+}
+
+.editor-final-theme:hover {
+    border-color: var(--color-highlight);
+}
+
+.editor-final-theme__header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+/* Переключатель языка редактора (RU / EN) */
+.editor-lang-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: var(--spacing-md);
+}
+
+.editor-lang-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-right: 4px;
+}
+
+.editor-lang-btn {
+    padding: 4px 14px;
+    border: 2px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-input-bg);
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.editor-lang-btn:hover {
+    border-color: var(--color-highlight);
+    color: var(--color-accent);
+}
+
+.editor-lang-btn--active {
+    border-color: var(--color-highlight);
+    background: rgb(255, 221, 45, 18%);
+    color: var(--color-accent);
+}
+
+/* Дублирующаяся тема - подсветка */
+.editor-theme__name--duplicate {
+    border-color: var(--color-danger) !important;
+    background: rgb(220, 38, 38, 6%) !important;
+    color: var(--color-danger);
+}
+
+/* Тёмная тема: плюсик (+) белый */
+[data-theme="dark"] .editor-add-btn .material-symbols-outlined,
+[data-theme="dark"] .editor-add-btn--sm .material-symbols-outlined {
+    color: #fff;
+}
+
+[data-theme="dark"] .editor-packs__add .material-symbols-outlined {
+    color: #000;
+}

@@ -1,0 +1,103 @@
+/* Переменные для управления размерами иконок и аксессуаров */
+:root {
+    --player-avatar-icon-scale: 0.75;
+    --player-avatar-accessory-scale: 0.5;
+    --player-avatar-accessory-offset: -10px;
+}
+
+.player-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    flex-shrink: 0;
+    overflow: visible;
+    aspect-ratio: 1;
+    background: transparent;
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease;
+    cursor: pointer;
+}
+
+.player-avatar:hover {
+    transform: scale(1.05);
+}
+
+/* Псевдоэлемент-фон с плавными переходами */
+.player-avatar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: 0;
+    pointer-events: none;
+    transition:
+        opacity 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.player-avatar:hover::before {
+    box-shadow: inset 0 0 8px rgb(0, 0, 0, 10%);
+}
+
+.player-avatar--0::before {
+    background: var(--player-0-bg, #dbeafe);
+}
+
+.player-avatar--1::before {
+    background: var(--player-1-bg, #dcfce7);
+}
+
+.player-avatar--2::before {
+    background: var(--player-2-bg, #fef9c3);
+}
+
+.player-avatar--3::before {
+    background: var(--player-3-bg, #ffedd5);
+}
+
+.player-avatar__icon {
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    transition:
+        transform 0.2s ease,
+        filter 0.2s ease;
+    filter: drop-shadow(0 1px 2px rgb(0, 0, 0, 10%));
+    color: var(--player-avatar-icon-color);
+}
+
+/* Легкое увеличение при наведении */
+.player-avatar:hover .player-avatar__icon {
+    transform: scale(1.1);
+    filter: drop-shadow(0 2px 4px rgb(0, 0, 0, 20%));
+}
+
+/* Удалены индивидуальные цвета игроков - теперь все желтые */
+
+.player-avatar__accessory {
+    position: absolute;
+    top: var(--player-avatar-accessory-offset);
+    right: var(--player-avatar-accessory-offset);
+    line-height: 1;
+    pointer-events: none;
+    filter: drop-shadow(0 1px 2px rgb(0, 0, 0, 30%));
+    z-index: 100;
+    transition:
+        transform 0.2s ease,
+        filter 0.2s ease;
+    color: var(--player-avatar-icon-color);
+}
+
+.player-avatar:hover .player-avatar__accessory {
+    transform: rotate(10deg) scale(1.1);
+    filter: drop-shadow(0 2px 4px rgb(0, 0, 0, 40%));
+}
+
+/* Удалены индивидуальные цвета аксессуаров - теперь все желтые */

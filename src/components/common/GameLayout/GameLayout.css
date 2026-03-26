@@ -1,0 +1,22 @@
+/* Layout с Sidebar */
+.game-layout {
+    display: flex;
+    gap: var(--spacing-lg);
+    min-height: calc(100vh - 70px);
+    align-items: flex-start;
+}
+
+.game-layout-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    padding: var(--spacing-lg);
+}
+
+/* Layout без Sidebar */
+.game-layout-no-sidebar {
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+}

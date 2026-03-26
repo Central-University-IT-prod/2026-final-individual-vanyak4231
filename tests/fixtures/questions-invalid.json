@@ -1,0 +1,8 @@
+{
+    "round1": {
+        "themes": ["Одинаковая", "Одинаковая"],
+        "values": [100, 200, 300, 400, 500],
+        "normalQuestions": [],
+        "specialQuestions": {}
+    }
+}

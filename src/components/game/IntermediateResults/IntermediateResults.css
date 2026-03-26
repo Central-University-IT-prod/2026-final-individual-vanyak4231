@@ -1,0 +1,259 @@
+/* Карточка промежуточных результатов */
+.intermediate-results {
+    max-width: 560px;
+    min-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+    background: var(--color-form);
+    padding: var(--spacing-xl);
+    border-radius: 12px;
+    box-shadow: var(--card-box-shadow);
+    border: none;
+    border-top: 4px solid var(--color-card-border);
+    position: relative;
+    animation: intermediate-fade-in 0.4s ease;
+}
+
+.intermediate-results::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    pointer-events: none;
+    background-image: none;
+    opacity: 0.4;
+}
+
+.intermediate-results.loading {
+    text-align: center;
+}
+
+.intermediate-results h1 {
+    margin-bottom: var(--spacing-xl);
+    color: var(--color-accent);
+}
+
+/* Анимация появления */
+@keyframes intermediate-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Список игроков */
+.intermediate-players {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-xl);
+}
+
+/* Карточка игрока */
+.intermediate-player {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    border-radius: var(--radius);
+    background: rgb(255, 255, 255, 70%);
+    border: 2px solid transparent;
+    transition: transform 0.2s ease;
+    animation: intermediate-player-slide-in 0.3s ease backwards;
+}
+
+/* Фон карточек в темной теме */
+[data-theme="dark"] .intermediate-player {
+    background: rgb(37, 37, 64, 50%);
+}
+
+.intermediate-player:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.intermediate-player:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.intermediate-player:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes intermediate-player-slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Цвета бейджей игроков */
+.intermediate-player--0 {
+    background: var(--player-0-bg);
+    border-color: var(--player-0-border);
+}
+
+.intermediate-player--0 .intermediate-player__name {
+    color: var(--player-0-dark);
+}
+
+.intermediate-player--0 .intermediate-player__score {
+    color: var(--player-0-darker);
+}
+
+/* Темная тема для игрока 0 */
+[data-theme="dark"] .intermediate-player--0 {
+    background: var(--player-0-bg);
+    border-color: var(--player-0-border);
+}
+
+[data-theme="dark"] .intermediate-player--0 .intermediate-player__name {
+    color: var(--player-0-light);
+}
+
+[data-theme="dark"] .intermediate-player--0 .intermediate-player__score {
+    color: var(--player-0-light);
+}
+
+.intermediate-player--1 {
+    background: var(--player-1-bg);
+    border-color: var(--player-1-border);
+}
+
+.intermediate-player--1 .intermediate-player__name {
+    color: var(--player-1-dark);
+}
+
+.intermediate-player--1 .intermediate-player__score {
+    color: var(--player-1-darker);
+}
+
+/* Темная тема для игрока 1 */
+[data-theme="dark"] .intermediate-player--1 {
+    background: var(--player-1-bg);
+    border-color: var(--player-1-border);
+}
+
+[data-theme="dark"] .intermediate-player--1 .intermediate-player__name {
+    color: var(--player-1-light);
+}
+
+[data-theme="dark"] .intermediate-player--1 .intermediate-player__score {
+    color: var(--player-1-light);
+}
+
+.intermediate-player--2 {
+    background: var(--player-2-bg);
+    border-color: var(--player-2-border);
+}
+
+.intermediate-player--2 .intermediate-player__name {
+    color: var(--player-2-dark);
+}
+
+.intermediate-player--2 .intermediate-player__score {
+    color: var(--player-2-darker);
+}
+
+/* Темная тема для игрока 2 */
+[data-theme="dark"] .intermediate-player--2 {
+    background: var(--player-2-bg);
+    border-color: var(--player-2-border);
+}
+
+[data-theme="dark"] .intermediate-player--2 .intermediate-player__name {
+    color: var(--player-2-light);
+}
+
+[data-theme="dark"] .intermediate-player--2 .intermediate-player__score {
+    color: var(--player-2-light);
+}
+
+.intermediate-player--3 {
+    background: var(--player-3-bg);
+    border-color: var(--player-3-border);
+}
+
+.intermediate-player--3 .intermediate-player__name {
+    color: var(--player-3-dark);
+}
+
+.intermediate-player--3 .intermediate-player__score {
+    color: var(--player-3-darker);
+}
+
+[data-theme="dark"] .intermediate-player--3 {
+    background: var(--player-3-bg);
+    border-color: var(--player-3-border);
+}
+
+[data-theme="dark"] .intermediate-player--3 .intermediate-player__name {
+    color: var(--player-3-light);
+}
+
+[data-theme="dark"] .intermediate-player--3 .intermediate-player__score {
+    color: var(--player-3-light);
+}
+
+/* Выбывший игрок */
+.intermediate-player--eliminated {
+    opacity: 0.5;
+    filter: grayscale(0.6);
+}
+
+/* Место игрока */
+.intermediate-player__place {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(0, 0, 0, 6%);
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--color-accent);
+}
+
+/* Информация игрока */
+.intermediate-player__info {
+    flex: 1;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.intermediate-player__name {
+    font-weight: 600;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.intermediate-player__score {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* Бейдж "Выбыл" */
+.intermediate-player__badge {
+    display: inline-block;
+    padding: 2px 6px;
+    background: var(--color-danger);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border-radius: 3px;
+}

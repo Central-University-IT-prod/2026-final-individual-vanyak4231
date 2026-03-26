@@ -1,0 +1,451 @@
+/* Появление экрана вопроса */
+@keyframes screenAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Анимация встряски (неправильный ответ) */
+@keyframes shake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    15% {
+        transform: translateX(-6px);
+    }
+
+    30% {
+        transform: translateX(5px);
+    }
+
+    45% {
+        transform: translateX(-4px);
+    }
+
+    60% {
+        transform: translateX(3px);
+    }
+
+    75% {
+        transform: translateX(-2px);
+    }
+}
+
+/* Подсветка правильного ответа */
+@keyframes correctFlash {
+    0% {
+        box-shadow: 0 0 0 0 rgb(74, 124, 89, 40%);
+    }
+
+    50% {
+        box-shadow: 0 0 0 6px rgb(74, 124, 89, 20%);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgb(74, 124, 89, 0%);
+    }
+}
+
+/* -- Карточка -- */
+.question-screen {
+    max-width: 660px;
+    min-width: 660px;
+    margin: 0 auto;
+    background: var(--color-form);
+    padding: var(--spacing-xl);
+    border-radius: 12px;
+    border: none;
+    border-top: 4px solid var(--color-card-border);
+    box-shadow: var(--card-box-shadow);
+    position: relative;
+    animation: screenAppear 0.25s ease-out;
+}
+
+.answer-form--shake {
+    animation: shake 0.4s ease;
+}
+
+.answer-form--correct {
+    animation: correctFlash 0.5s ease;
+}
+
+.question-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    pointer-events: none;
+    background-image: none;
+    opacity: 0.4;
+}
+
+/* -- Шапка -- */
+.question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.question-header .theme {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--color-accent);
+}
+
+.question-header .value {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    padding: 2px 10px;
+    background: var(--color-highlight);
+    color: #1a1508;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border-radius: 6px;
+}
+
+/* -- Круговой таймер -- */
+.timer-circle {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+}
+
+.timer-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.timer-track {
+    fill: none;
+    stroke: rgb(0, 0, 0, 8%);
+    stroke-width: 4;
+}
+
+.timer-progress {
+    fill: none;
+    stroke: var(--color-highlight);
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.timer-circle.urgent .timer-progress {
+    stroke: var(--color-danger);
+}
+
+.timer-circle.urgent .timer-number {
+    color: var(--color-danger);
+    animation: pulse-num 0.6s ease-in-out infinite alternate;
+}
+
+.timer-number {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--color-accent);
+    transition: color 0.3s;
+}
+
+@keyframes pulse-num {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0.7;
+        transform: scale(1.08);
+    }
+}
+
+/* -- Текст вопроса -- */
+.question-content {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+}
+
+.question-text {
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.55;
+    flex: 1;
+}
+
+/* -- Картинка-подсказка -- */
+.question-hint-image {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 2px solid var(--color-card-border);
+    background: var(--color-input-bg);
+    padding: 6px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgb(0, 0, 0, 10%);
+}
+
+/* -- Подсказка -- */
+.question-screen .hint {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-left: 3px solid var(--color-highlight);
+    background: rgb(255, 221, 45, 8%);
+    border-radius: 0 6px 6px 0;
+    color: var(--color-accent);
+    font-size: 0.9rem;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.85;
+    position: relative;
+}
+
+/* -- Игроки -- */
+.players-hint {
+    display: flex;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+}
+
+/* Карточка игрока (двухстрочная) */
+.player-badge {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius);
+    font-size: 0.92rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition:
+        background 0.2s,
+        box-shadow 0.2s;
+}
+
+.player-badge__row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: var(--color-text);
+}
+
+.player-badge__icon {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+/* Цвета иконок персонажей по игрокам */
+.player-badge-0 .player-badge__icon {
+    color: var(--player-0-dark);
+}
+
+.player-badge-1 .player-badge__icon {
+    color: var(--player-1-dark);
+}
+
+.player-badge-2 .player-badge__icon {
+    color: var(--player-2-dark);
+}
+
+.player-badge-3 .player-badge__icon {
+    color: var(--player-3-dark);
+}
+
+.player-badge__label {
+    font-weight: 400;
+    font-size: 1.1rem;
+    color: var(--color-accent);
+}
+
+/* Кнопка хода - аналог sidebar-player__key */
+.player-badge__key {
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 0.7rem;
+    background: rgb(0, 0, 0, 6%);
+    color: #666;
+    border: 1px solid rgb(0, 0, 0, 10%);
+    width: fit-content;
+}
+
+/* Игрок 1 - красный */
+.player-badge-0 {
+    background: var(--player-0-bg-medium);
+    border-color: var(--player-0-border-medium);
+}
+
+.player-badge-0 .player-badge__key {
+    background: var(--player-0-base);
+    color: #fff;
+    border: 1px solid var(--player-0-dark);
+}
+
+/* Игрок 2 - синий */
+.player-badge-1 {
+    background: var(--player-1-bg-medium);
+    border-color: var(--player-1-border-medium);
+}
+
+.player-badge-1 .player-badge__key {
+    background: var(--player-1-base);
+    color: #fff;
+    border: 1px solid var(--player-1-dark);
+}
+
+/* Игрок 3 - зелёный */
+.player-badge-2 {
+    background: var(--player-2-bg-medium);
+    border-color: var(--player-2-border-medium);
+}
+
+.player-badge-2 .player-badge__key {
+    background: var(--player-2-base);
+    color: #fff;
+    border: 1px solid var(--player-2-dark);
+}
+
+.player-badge-3 {
+    background: var(--player-3-bg-medium);
+    border-color: var(--player-3-border-medium);
+}
+
+.player-badge-3 .player-badge__key {
+    background: var(--player-3-base);
+    color: #fff;
+    border: 1px solid var(--player-3-dark);
+}
+
+/* Белый цвет текста в темной теме */
+[data-theme="dark"] .player-badge__row {
+    color: #fff;
+}
+
+/* Активный (отвечающий) */
+.player-badge.answering {
+    box-shadow: 0 0 0 2px var(--color-highlight);
+}
+
+/* -- Форма ответа -- */
+.answer-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+}
+
+.answer-form label {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.answer-form input {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 1rem;
+    background: var(--color-input-bg);
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    color: var(--color-accent);
+    transition:
+        border-color 0.2s,
+        background 0.2s;
+}
+
+.answer-form input:focus {
+    outline: none;
+    border-color: var(--color-highlight);
+    background: var(--color-input-focus-bg);
+    box-shadow: 0 0 0 2px rgb(255, 221, 45, 40%);
+}
+
+.answer-form input::placeholder {
+    color: rgb(26, 21, 8, 35%);
+}
+
+/* Placeholder для темной темы */
+[data-theme="dark"] .answer-form input::placeholder {
+    color: rgb(226, 226, 232, 50%);
+}
+
+/* -- Кнопки -- */
+.question-screen .btn-primary,
+.question-screen .btn-back {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-highlight);
+    border: 2px solid var(--color-highlight);
+    color: var(--color-text);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.question-screen .btn-primary:hover,
+.question-screen .btn-back:hover {
+    filter: brightness(0.95);
+}
+
+/* -- Подсказка ответа в dev-mode -- */
+.question-screen .dev-answer {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: rgb(22, 163, 74, 10%);
+    border: 1px dashed var(--color-success);
+    border-radius: var(--radius);
+    margin-bottom: var(--spacing-md);
+    font-size: 0.9rem;
+    color: var(--color-success);
+    position: relative;
+}
+
+/* -- Ошибшийся игрок -- */
+.player-badge.failed {
+    opacity: 0.45;
+    text-decoration: line-through;
+}
+
+.player-badge.eliminated {
+    opacity: 0.3;
+}
+
+.badge-status {
+    margin-left: var(--spacing-xs);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* -- Сообщение о закрытии вопроса -- */
+.question-closed-msg {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-md);
+    position: relative;
+}

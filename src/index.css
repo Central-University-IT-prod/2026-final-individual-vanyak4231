@@ -1,0 +1,130 @@
+:root {
+    --color-bg: #f6f7f8;
+    --color-form: #fff;
+    --color-bg-card: #f5f0e6;
+    --color-accent: #1a1508;
+    --color-highlight: #ffdd2d;
+    --color-success: #4a7c59;
+    --color-danger: #b91c1c;
+    --color-cat-in-bag: #7c3aed;
+    --color-auction: #d97706;
+    --color-text: #000;
+    --color-text-muted: #6b7280;
+    --color-border: #e0e0e0;
+    --color-input-bg: #eef2f7;
+    --color-input-focus-bg: #fff;
+    --color-card-border: #333;
+
+    /* Цвет иконок и аксессуаров аватара */
+    --player-avatar-icon-color: #f80;
+
+    /* Цвета игроков */
+    --player-0-base: #dc2626;
+    --player-0-dark: #b91c1c;
+    --player-0-darker: #991b1b;
+    --player-0-bg: rgb(220, 38, 38, 8%);
+    --player-0-bg-medium: rgb(220, 38, 38, 12%);
+    --player-0-border: rgb(220, 38, 38, 42%);
+    --player-0-border-medium: rgb(185, 28, 28, 50%);
+    --player-0-border-strong: rgb(185, 28, 28, 60%);
+    --player-1-base: #2563eb;
+    --player-1-dark: #1d4ed8;
+    --player-1-darker: #1e40af;
+    --player-1-bg: rgb(37, 99, 235, 8%);
+    --player-1-bg-medium: rgb(37, 99, 235, 12%);
+    --player-1-border: rgb(37, 99, 235, 42%);
+    --player-1-border-medium: rgb(29, 78, 216, 50%);
+    --player-1-border-strong: rgb(29, 78, 216, 60%);
+    --player-2-base: #16a34a;
+    --player-2-dark: #15803d;
+    --player-2-darker: #166534;
+    --player-2-bg: rgb(22, 163, 74, 8%);
+    --player-2-bg-medium: rgb(22, 163, 74, 12%);
+    --player-2-border: rgb(22, 163, 74, 42%);
+    --player-2-border-medium: rgb(21, 128, 61, 50%);
+    --player-2-border-strong: rgb(21, 128, 61, 60%);
+    --player-3-base: #ea580c;
+    --player-3-dark: #c2410c;
+    --player-3-darker: #9a3412;
+    --player-3-bg: rgb(234, 88, 12, 8%);
+    --player-3-bg-medium: rgb(234, 88, 12, 12%);
+    --player-3-border: rgb(234, 88, 12, 42%);
+    --player-3-border-medium: rgb(194, 65, 12, 50%);
+    --player-3-border-strong: rgb(194, 65, 12, 60%);
+    --font-main: "Segoe UI", system-ui, sans-serif;
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --radius: 8px;
+    --card-border: 1px solid rgb(15, 118, 110, 20%);
+    --card-shadow: 0 1px 0 0 rgb(255, 255, 255, 50%) inset;
+    --card-box-shadow: 0 0 10px 0 rgb(85, 84, 84, 65%);
+    --card-height: 580px;
+    --card-radius: 12px;
+}
+
+/* Тёмная тема */
+[data-theme="dark"] {
+    --color-bg: #141420;
+    --color-form: #1e1e30;
+    --color-bg-card: #252540;
+    --color-accent: #e2e2e8;
+    --color-highlight: #ffdd2d;
+    --color-success: #5cb870;
+    --color-danger: #e55050;
+    --color-cat-in-bag: #a78bfa;
+    --color-auction: #f59e0b;
+    --color-text: #e2e2e8;
+    --color-text-muted: #9ca3af;
+    --color-border: #3a3a50;
+    --color-input-bg: #2a2a40;
+    --color-input-focus-bg: #1e1e30;
+    --color-card-border: #555570;
+    --card-box-shadow: 0 0 10px 0 rgb(0, 0, 0, 50%);
+
+    /* Цвет иконок и аксессуаров аватара для темной темы */
+    --player-avatar-icon-color: #fff020;
+
+    /* Цвета игроков для темной темы — яркие рамки */
+    --player-0-light: #fca5a5;
+    --player-0-bg: rgb(220, 38, 38, 15%);
+    --player-0-border: rgb(248, 113, 113, 95%);
+    --player-1-light: #93c5fd;
+    --player-1-bg: rgb(37, 99, 235, 15%);
+    --player-1-border: rgb(96, 165, 250, 95%);
+    --player-2-light: #86efac;
+    --player-2-bg: rgb(22, 163, 74, 15%);
+    --player-2-border: rgb(74, 222, 128, 95%);
+    --player-3-light: #fdba74;
+    --player-3-bg: rgb(234, 88, 12, 15%);
+    --player-3-border: rgb(251, 146, 60, 95%);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--color-bg);
+    color: var(--color-accent);
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+/* Плавная смена темы - только после первой отрисовки */
+body.theme-ready {
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+/* Черный текст для кнопок в темной теме */
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .btn-back {
+    color: #000;
+}

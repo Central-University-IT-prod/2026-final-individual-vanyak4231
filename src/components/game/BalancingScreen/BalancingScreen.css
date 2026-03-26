@@ -1,0 +1,309 @@
+/* -- Карточка балансировки -- */
+@keyframes screenAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.balancing-screen {
+    max-width: 660px;
+    min-width: 660px;
+    margin: 0 auto;
+    background: var(--color-form);
+    padding: var(--spacing-xl);
+    border-radius: 12px;
+    border: none;
+    border-top: 4px solid #06b6d4;
+    box-shadow: var(--card-box-shadow);
+    position: relative;
+    animation: screenAppear 0.25s ease-out;
+}
+
+.balancing-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    pointer-events: none;
+    background-image: none;
+    opacity: 0.4;
+}
+
+/* Шапка с всеми элементами в одной строке */
+.balancing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+}
+
+.balancing-header .header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.balancing-header h2 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: #06b6d4;
+}
+
+.balancing-icon {
+    font-size: 1.8rem;
+    color: #06b6d4;
+}
+
+.balancing-header .theme {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--color-accent);
+}
+
+.balancing-header .value {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    padding: 2px 10px;
+    background: var(--color-highlight);
+    color: #1a1508;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border-radius: 6px;
+}
+
+.balancing-step {
+    position: relative;
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Таймер */
+.balancing-screen .timer-circle {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+}
+
+.balancing-screen .timer-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.balancing-screen .timer-track {
+    fill: none;
+    stroke: rgb(0, 0, 0, 8%);
+    stroke-width: 4;
+}
+
+.balancing-screen .timer-progress {
+    fill: none;
+    stroke: #06b6d4;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.balancing-screen .timer-circle.urgent .timer-progress {
+    stroke: var(--color-danger);
+}
+
+.balancing-screen .timer-circle.urgent .timer-number {
+    color: var(--color-danger);
+    animation: pulse-num 0.6s ease-in-out infinite alternate;
+}
+
+.balancing-screen .timer-number {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--color-accent);
+}
+
+/* Текст вопроса */
+.balancing-screen .question-text {
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.55;
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+}
+
+/* Подсказка */
+.balancing-screen .hint {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-left: 3px solid #06b6d4;
+    background: rgb(6, 182, 212, 8%);
+    border-radius: 0 6px 6px 0;
+    color: var(--color-accent);
+    font-size: 0.9rem;
+    margin-bottom: var(--spacing-md);
+    position: relative;
+}
+
+/* Форма ответа */
+.balancing-screen .answer-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+}
+
+.balancing-screen .answer-form label {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.balancing-screen .answer-form input {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 1rem;
+    background: var(--color-input-bg);
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    color: var(--color-accent);
+    transition:
+        border-color 0.2s,
+        background 0.2s;
+}
+
+.balancing-screen .answer-form input:focus {
+    outline: none;
+    border-color: var(--color-highlight);
+    background: var(--color-input-focus-bg);
+    box-shadow: 0 0 0 2px rgb(255, 221, 45, 40%);
+}
+
+/* Dev-mode ответ */
+.balancing-screen .dev-answer {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: rgb(6, 182, 212, 10%);
+    border: 1px dashed #06b6d4;
+    border-radius: var(--radius);
+    margin-bottom: var(--spacing-md);
+    font-size: 0.9rem;
+    color: #06b6d4;
+    position: relative;
+}
+
+/* Кнопки */
+.balancing-screen .btn-primary {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-highlight);
+    border: 2px solid var(--color-highlight);
+    color: var(--color-text);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.balancing-screen .btn-primary:hover {
+    filter: brightness(0.95);
+}
+
+.balancing-screen .btn-back {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-highlight);
+    border: 2px solid var(--color-highlight);
+    color: var(--color-text);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: var(--spacing-md);
+}
+
+.balancing-screen .btn-back:hover {
+    filter: brightness(0.95);
+}
+
+/* Результат */
+.balancing-result {
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.balancing-result.correct {
+    color: var(--color-success);
+}
+
+.balancing-result.wrong {
+    color: var(--color-danger);
+}
+
+.balancing-closed {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-md);
+}
+
+/* Инструкция выбора */
+.balancing-instruction {
+    text-align: center;
+    font-size: 1.05rem;
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Кнопки выбора целевого игрока */
+.balancing-targets {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-target {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border: 2px solid var(--color-highlight);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+.btn-target:hover {
+    filter: brightness(0.92);
+}
+
+/* Цвета игроков */
+.btn-target.player-badge-0 {
+    background: var(--player-0-bg-medium);
+    border-color: var(--player-0-border-strong);
+    color: var(--player-0-dark);
+}
+
+.btn-target.player-badge-1 {
+    background: var(--player-1-bg-medium);
+    border-color: var(--player-1-border-strong);
+    color: var(--player-1-dark);
+}
+
+.btn-target.player-badge-2 {
+    background: var(--player-2-bg-medium);
+    border-color: var(--player-2-border-strong);
+    color: var(--player-2-dark);
+}
+
+.btn-target.player-badge-3 {
+    background: var(--player-3-bg-medium);
+    border-color: var(--player-3-border-strong);
+    color: var(--player-3-dark);
+}

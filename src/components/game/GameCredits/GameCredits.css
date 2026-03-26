@@ -1,0 +1,228 @@
+/* Финальные титры - оверлей */
+.credits-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgb(0, 0, 0, 92%);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.credits-overlay--visible {
+    opacity: 1;
+}
+
+/* Контейнер прокрутки (Star Wars стиль) */
+.credits-scroll {
+    width: 90%;
+    max-width: 560px;
+    padding: 60px 0 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: creditsScrollUp 1s ease-out forwards;
+}
+
+@keyframes creditsScrollUp {
+    from {
+        transform: translateY(80px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.credits-title {
+    font-size: 2rem;
+    color: #fbbf24;
+    margin-bottom: 4px;
+    text-align: center;
+    animation: creditsFade 0.8s ease-out 0.3s both;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.credits-title .material-symbols-outlined {
+    font-size: 2rem;
+}
+
+.credits-subtitle {
+    font-size: 1rem;
+    color: #94a3b8;
+    margin-bottom: 32px;
+    animation: creditsFade 0.8s ease-out 0.6s both;
+}
+
+@keyframes creditsFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Карточки */
+.credits-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+.credits-card {
+    background: rgb(255, 255, 255, 6%);
+    border: 1px solid rgb(255, 255, 255, 12%);
+    border-radius: 16px;
+    padding: 20px 24px;
+    opacity: 0;
+    animation: creditsCardIn 0.6s ease-out forwards;
+}
+
+@keyframes creditsCardIn {
+    from {
+        opacity: 0;
+        transform: translateX(-40px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+/* Цвет акцента по игроку */
+.credits-card--player-0 {
+    border-left: 4px solid var(--player-0-base, #2563eb);
+}
+
+.credits-card--player-1 {
+    border-left: 4px solid var(--player-1-base, #16a34a);
+}
+
+.credits-card--player-2 {
+    border-left: 4px solid var(--player-2-base, #ca8a04);
+}
+
+.credits-card--player-3 {
+    border-left: 4px solid var(--player-3-base, #ea580c);
+}
+
+/* Фоны карточек */
+.credits-card--bg-warm {
+    background: linear-gradient(
+        135deg,
+        rgb(251, 191, 36, 15%),
+        rgb(239, 68, 68, 10%)
+    );
+}
+
+.credits-card--bg-cool {
+    background: linear-gradient(
+        135deg,
+        rgb(56, 189, 248, 15%),
+        rgb(99, 102, 241, 10%)
+    );
+}
+
+.credits-card--bg-purple {
+    background: linear-gradient(
+        135deg,
+        rgb(167, 139, 250, 15%),
+        rgb(236, 72, 153, 10%)
+    );
+}
+
+.credits-card--bg-dots {
+    background: radial-gradient(
+        circle,
+        rgb(255, 255, 255, 6%) 1px,
+        transparent 1px
+    );
+    background-size: 8px 8px;
+}
+
+.credits-card--bg-stripes {
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 4px,
+        rgb(255, 255, 255, 4%) 4px,
+        rgb(255, 255, 255, 4%) 8px
+    );
+}
+
+.credits-card__header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.credits-card__name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #f1f5f9;
+    text-align: left;
+}
+
+.credits-card__title {
+    font-size: 0.9rem;
+    color: #fbbf24;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.credits-card__title-icon {
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.credits-card__subtitle {
+    color: #cbd5e1;
+    font-style: italic;
+    font-size: 0.92rem;
+    margin: 4px 0 8px;
+}
+
+.credits-card__stat {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Футер */
+.credits-footer {
+    margin-top: 48px;
+    text-align: center;
+    color: #e2e8f0;
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: creditsFade 0.8s ease-out forwards;
+}
+
+.credits-footer p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.credits-footer .btn-primary {
+    margin-top: 16px;
+}

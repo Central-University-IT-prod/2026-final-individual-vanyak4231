@@ -1,0 +1,161 @@
+/* -- Кнопка микрофона -- */
+.voice-mic-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 42px;
+    height: 42px;
+    border: 2px solid var(--color-highlight, #e5a94f);
+    border-radius: 50%;
+    color: var(--color-highlight, #e5a94f);
+    cursor: pointer;
+    transition:
+        background-color 0.55s ease,
+        color 0.55s ease,
+        border-color 0.55s ease,
+        box-shadow 0.6s ease;
+    flex-shrink: 0;
+    overflow: visible;
+}
+
+.voice-mic-btn:hover:not(:disabled) {
+    background: var(--color-highlight, #e5a94f);
+    color: var(--color-bg, #000);
+}
+
+.voice-mic-btn:active:not(:disabled) {
+    opacity: 0.8;
+}
+
+.voice-mic-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* -- Активное прослушивание -- */
+.voice-mic-btn.listening {
+    background: var(--color-highlight, #e5a94f);
+    color: var(--color-bg, #fff);
+    border-color: var(--color-highlight, #e5a94f);
+    box-shadow: 0 0 0 6px rgb(229, 169, 79, 25%);
+}
+
+/* -- Пульсирующие кольца вокруг кнопки (2 волны) -- */
+.voice-mic-ring {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--color-highlight, #e5a94f);
+    opacity: 0;
+    pointer-events: none;
+
+    /* Плавное исчезновение при размонтировании через CSS */
+    transition: opacity 0.4s ease;
+}
+
+.voice-mic-btn.listening .voice-mic-ring {
+    animation: voice-ring-expand 2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+.voice-mic-btn.listening .voice-mic-ring:nth-child(2) {
+    animation-delay: 0.7s;
+}
+
+@keyframes voice-ring-expand {
+    0% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+
+    70% {
+        opacity: 0;
+        transform: scale(1.7);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.7);
+    }
+}
+
+/* -- Пульсирующая точка записи -- */
+.voice-mic-dot {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ef4444;
+    pointer-events: none;
+
+    /* Плавное появление / исчезновение */
+    opacity: 0;
+    transform: scale(0.3);
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.voice-mic-btn.listening .voice-mic-dot {
+    opacity: 1;
+    transform: scale(1);
+    animation: voice-dot-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes voice-dot-pulse {
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.55;
+        transform: scale(0.72);
+    }
+}
+
+/* -- Иконка внутри -- */
+.voice-mic-btn .material-symbols-outlined {
+    color: black;
+    font-size: 22px;
+}
+
+/* -- Ошибка -- */
+.voice-mic-btn.has-error {
+    border-color: #ef4444;
+    color: #ef4444;
+}
+
+/* -- Неподдерживаемый браузер -- */
+.voice-mic-unsupported {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgb(239, 68, 68, 10%);
+    color: #ef4444;
+    cursor: help;
+    flex-shrink: 0;
+    opacity: 0.6;
+}
+
+.voice-mic-unsupported .material-symbols-outlined {
+    font-size: 22px;
+}
+
+/* -- Обёртка input + mic -- */
+.answer-input-row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm, 8px);
+}
+
+.answer-input-row input {
+    flex: 1;
+    min-width: 0;
+}

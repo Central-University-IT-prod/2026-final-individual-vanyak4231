@@ -1,0 +1,826 @@
+{
+    "round1": {
+        "themes": [
+            "Стартапы",
+            "Языки программирования",
+            "Мемы",
+            "Боги Древнего Египта",
+            "Художники",
+            "Математика"
+        ],
+        "themesEn": [
+            "Startups",
+            "Programming Languages",
+            "Memes",
+            "Ancient Egyptian Gods",
+            "Artists",
+            "Mathematics"
+        ],
+        "values": [100, 200, 300, 400, 500],
+        "normalQuestions": [
+            {
+                "theme": "Стартапы",
+                "value": 100,
+                "text": "Какая компания начинала как сервис для аренды надувных матрасов и завтраков?",
+                "answer": "Airbnb",
+                "textEn": "Which company started as a service for renting air mattresses and breakfasts?",
+                "answerEn": "Airbnb",
+                "image": "airbnb.svg"
+            },
+            {
+                "theme": "Стартапы",
+                "value": 200,
+                "text": "Как называется процесс быстрого роста и развития стартапа с минимальными затратами?",
+                "answer": "Bootstrapping",
+                "textEn": "What is the process of rapid growth and development of a startup with minimal costs called?",
+                "answerEn": "Bootstrapping"
+            },
+            {
+                "theme": "Стартапы",
+                "value": 300,
+                "text": "Какая компания использовала слоган 'Think Different'?",
+                "answer": "Apple",
+                "textEn": "Which company used the slogan 'Think Different'?",
+                "answerEn": "Apple",
+                "image": "apple.svg"
+            },
+            {
+                "theme": "Стартапы",
+                "value": 400,
+                "text": "Какой термин описывает стартап, чья рыночная оценка превышает 1 миллиард долларов?",
+                "answer": "Единорог",
+                "textEn": "What term describes a startup whose market valuation exceeds 1 billion dollars?",
+                "answerEn": "Unicorn"
+            },
+            {
+                "theme": "Стартапы",
+                "value": 500,
+                "text": "В каком году был основан Google?",
+                "answer": "1998",
+                "textEn": "In what year was Google founded?",
+                "answerEn": "1998"
+            },
+            {
+                "theme": "Языки программирования",
+                "value": 100,
+                "text": "Какой язык программирования назван в честь комедийной группы?",
+                "answer": "Python",
+                "textEn": "Which programming language is named after a comedy group?",
+                "answerEn": "Python",
+                "image": "python.svg"
+            },
+            {
+                "theme": "Языки программирования",
+                "value": 200,
+                "text": "Какой язык программирования имеет логотип в виде чашки кофе?",
+                "answer": "Java",
+                "textEn": "Which programming language has a coffee cup as its logo?",
+                "answerEn": "Java",
+                "image": "java.svg"
+            },
+            {
+                "theme": "Языки программирования",
+                "value": 300,
+                "text": "Какой язык программирования был создан Брэнданом Айком за 10 дней в 1995 году?",
+                "answer": "JavaScript",
+                "textEn": "Which programming language was created by Brendan Eich in 10 days in 1995?",
+                "answerEn": "JavaScript"
+            },
+            {
+                "theme": "Языки программирования",
+                "value": 400,
+                "text": "Какой язык программирования использует ключевое слово 'func' для определения функций?",
+                "answer": "Go",
+                "textEn": "Which programming language uses the keyword 'func' to define functions?",
+                "answerEn": "Go"
+            },
+            {
+                "theme": "Языки программирования",
+                "value": 500,
+                "text": "Назовите язык программирования, разработанный в 1972 году Деннисом Ритчи в Bell Labs.",
+                "answer": "C",
+                "textEn": "Name the programming language developed in 1972 by Dennis Ritchie at Bell Labs.",
+                "answerEn": "C"
+            },
+            {
+                "theme": "Мемы",
+                "value": 100,
+                "text": "Как называется собака породы сиба-ину, ставшая героем мемов в 2013 году?",
+                "answer": "Doge",
+                "textEn": "What is the name of the Shiba Inu dog that became a meme sensation in 2013?",
+                "answerEn": "Doge",
+                "image": "doge.png"
+            },
+            {
+                "theme": "Мемы",
+                "value": 200,
+                "text": "Какая фраза завершает мем 'This is fine', изображающий собаку в горящей комнате?",
+                "answer": "This is fine",
+                "textEn": "What phrase completes the 'This is fine' meme depicting a dog in a burning room?",
+                "answerEn": "This is fine"
+            },
+            {
+                "theme": "Мемы",
+                "value": 300,
+                "text": "Как звали кота, известного своим вечно недовольным выражением лица?",
+                "answer": "Grumpy Cat",
+                "textEn": "What was the name of the cat famous for its permanently grumpy facial expression?",
+                "answerEn": "Grumpy Cat",
+                "image": "cat.png"
+            },
+            {
+                "theme": "Мемы",
+                "value": 400,
+                "text": "Как называется мем с парнем, оглядывающимся на другую девушку?",
+                "answer": "Distracted Boyfriend",
+                "textEn": "What is the name of the meme with a guy looking back at another girl?",
+                "answerEn": "Distracted Boyfriend"
+            },
+            {
+                "theme": "Мемы",
+                "value": 500,
+                "text": "В каком году появился мем 'Rickroll'?",
+                "answer": "2007",
+                "textEn": "In what year did the 'Rickroll' meme appear?",
+                "answerEn": "2007"
+            },
+            {
+                "theme": "Боги Древнего Египта",
+                "value": 100,
+                "text": "Кто был богом солнца в древнеегипетской мифологии?",
+                "answer": "Ра",
+                "textEn": "Who was the god of the sun in ancient Egyptian mythology?",
+                "answerEn": "Ra",
+                "image": "sun.svg"
+            },
+            {
+                "theme": "Боги Древнего Египта",
+                "value": 200,
+                "text": "Какой бог изображался с головой шакала и был богом мертвых?",
+                "answer": "Анубис",
+                "textEn": "Which god was depicted with a jackal's head and was the god of the dead?",
+                "answerEn": "Anubis"
+            },
+            {
+                "theme": "Боги Древнего Египта",
+                "value": 300,
+                "text": "Как звали богиню-кошку, покровительницу дома и веселья?",
+                "answer": "Бастет",
+                "textEn": "What was the name of the cat goddess, patroness of home and joy?",
+                "answerEn": "Bastet"
+            },
+            {
+                "theme": "Боги Древнего Египта",
+                "value": 400,
+                "text": "Кто был богом неба в древнеегипетской мифологии?",
+                "answer": "Гор",
+                "textEn": "Who was the god of the sky in ancient Egyptian mythology?",
+                "answerEn": "Horus"
+            },
+            {
+                "theme": "Боги Древнего Египта",
+                "value": 500,
+                "text": "Кто был братом и убийцей Осириса, богом хаоса и пустыни?",
+                "answer": "Сет",
+                "textEn": "Who was the brother and killer of Osiris, the god of chaos and the desert?",
+                "answerEn": "Set"
+            },
+            {
+                "theme": "Художники",
+                "value": 100,
+                "text": "Кто написал 'Мону Лизу'?",
+                "answer": "Леонардо да Винчи",
+                "textEn": "Who painted the 'Mona Lisa'?",
+                "answerEn": "Leonardo da Vinci",
+                "image": "mona_lisa.png"
+            },
+            {
+                "theme": "Художники",
+                "value": 200,
+                "text": "Какой художник отрезал себе ухо?",
+                "answer": "Винсент Ван Гог",
+                "textEn": "Which artist cut off his own ear?",
+                "answerEn": "Vincent van Gogh"
+            },
+            {
+                "theme": "Художники",
+                "value": 300,
+                "text": "Кто является автором картины 'Герника'?",
+                "answer": "Пабло Пикассо",
+                "textEn": "Who is the author of the painting 'Guernica'?",
+                "answerEn": "Pablo Picasso"
+            },
+            {
+                "theme": "Художники",
+                "value": 400,
+                "text": "Какой художник-сюрреалист известен своими 'плавящимися часами'?",
+                "answer": "Сальвадор Дали",
+                "textEn": "Which surrealist artist is known for his 'melting clocks'?",
+                "answerEn": "Salvador Dali"
+            },
+            {
+                "theme": "Художники",
+                "value": 500,
+                "text": "Кто написал 'Звездную ночь'?",
+                "answer": "Винсент Ван Гог",
+                "textEn": "Who painted 'The Starry Night'?",
+                "answerEn": "Vincent van Gogh"
+            },
+            {
+                "theme": "Математика",
+                "value": 100,
+                "text": "Чему равна сумма углов треугольника?",
+                "answer": "180 градусов",
+                "textEn": "What is the sum of the angles of a triangle?",
+                "answerEn": "180 degrees"
+            },
+            {
+                "theme": "Математика",
+                "value": 200,
+                "text": "Как называется число, которое делится только на 1 и на само себя?",
+                "answer": "Простое число",
+                "textEn": "What is a number that is only divisible by 1 and itself called?",
+                "answerEn": "Prime number"
+            },
+            {
+                "theme": "Математика",
+                "value": 300,
+                "text": "Какая теорема связывает стороны прямоугольного треугольника?",
+                "answer": "Теорема Пифагора",
+                "textEn": "Which theorem relates the sides of a right triangle?",
+                "answerEn": "Pythagorean theorem",
+                "image": "triangle.svg"
+            },
+            {
+                "theme": "Математика",
+                "value": 400,
+                "text": "Кто впервые использовал символ π (пи) для обозначения отношения длины окружности к диаметру?",
+                "answer": "Уильям Джонс",
+                "textEn": "Who first used the symbol π (pi) to denote the ratio of a circle's circumference to its diameter?",
+                "answerEn": "William Jones"
+            },
+            {
+                "theme": "Математика",
+                "value": 500,
+                "text": "Сколько градусов в прямом угле?",
+                "answer": "90 градусов",
+                "textEn": "How many degrees are in a right angle?",
+                "answerEn": "90 degrees"
+            }
+        ],
+        "specialQuestions": {
+            "catInBag": [
+                {
+                    "theme": "Языки программирования",
+                    "text": "Что означает аббревиатура SQL?",
+                    "answer": "Structured Query Language",
+                    "textEn": "What does the abbreviation SQL stand for?",
+                    "answerEn": "Structured Query Language"
+                },
+                {
+                    "theme": "Художники",
+                    "text": "Назовите русского художника, основателя абстракционизма.",
+                    "answer": "Василий Кандинский",
+                    "textEn": "Name the Russian artist who founded abstract art.",
+                    "answerEn": "Wassily Kandinsky"
+                }
+            ],
+            "auction": [
+                {
+                    "theme": "Стартапы",
+                    "text": "Назовите основателя Tesla и SpaceX, известного своими амбициозными проектами.",
+                    "answer": "Илон Маск",
+                    "textEn": "Name the founder of Tesla and SpaceX, known for his ambitious projects.",
+                    "answerEn": "Elon Musk"
+                },
+                {
+                    "theme": "Боги Древнего Египта",
+                    "text": "Назовите бога мудрости и письма, изображавшегося с головой ибиса.",
+                    "answer": "Тот",
+                    "textEn": "Name the god of wisdom and writing, depicted with the head of an ibis.",
+                    "answerEn": "Thoth"
+                }
+            ],
+            "balancing": [
+                {
+                    "theme": "Космос",
+                    "text": "Какая планета Солнечной системы имеет самое большое количество известных спутников?",
+                    "answer": "Сатурн",
+                    "textEn": "Which planet in the Solar System has the most known moons?",
+                    "answerEn": "Saturn"
+                },
+                {
+                    "theme": "Кино",
+                    "text": "Какой фильм стал первым в истории, собравшим более 2 миллиардов долларов в мировом прокате?",
+                    "answer": "Аватар",
+                    "textEn": "Which film was the first in history to gross over 2 billion dollars worldwide?",
+                    "answerEn": "Avatar"
+                }
+            ]
+        }
+    },
+    "round2": {
+        "themes": [
+            "Космос",
+            "Кино",
+            "История",
+            "Музыка",
+            "Спорт",
+            "Литература"
+        ],
+        "themesEn": [
+            "Space",
+            "Cinema",
+            "History",
+            "Music",
+            "Sports",
+            "Literature"
+        ],
+        "values": [200, 400, 600, 800, 1000],
+        "normalQuestions": [
+            {
+                "theme": "Космос",
+                "value": 200,
+                "text": "Как называется ближайшая к Земле звезда?",
+                "answer": "Солнце",
+                "textEn": "What is the name of the closest star to Earth?",
+                "answerEn": "The Sun",
+                "image": "star.svg"
+            },
+            {
+                "theme": "Космос",
+                "value": 400,
+                "text": "Сколько планет в Солнечной системе?",
+                "answer": "8",
+                "textEn": "How many planets are in the Solar System?",
+                "answerEn": "8",
+                "image": "planet.svg"
+            },
+            {
+                "theme": "Космос",
+                "value": 600,
+                "text": "Как называется галактика, в которой находится Земля?",
+                "answer": "Млечный Путь",
+                "textEn": "What is the name of the galaxy that contains Earth?",
+                "answerEn": "The Milky Way"
+            },
+            {
+                "theme": "Космос",
+                "value": 800,
+                "text": "Сколько спутников у Марса?",
+                "answer": "2",
+                "textEn": "How many moons does Mars have?",
+                "answerEn": "2"
+            },
+            {
+                "theme": "Космос",
+                "value": 1000,
+                "text": "В каком году человек впервые высадился на Луну?",
+                "answer": "1969",
+                "textEn": "In what year did humans first land on the Moon?",
+                "answerEn": "1969"
+            },
+            {
+                "theme": "Кино",
+                "value": 200,
+                "text": "Какой фильм получил больше всего 'Оскаров' (11 статуэток)?",
+                "answer": "Титаник",
+                "textEn": "Which film won the most Academy Awards (11 statuettes)?",
+                "answerEn": "Titanic",
+                "image": "oscar.png"
+            },
+            {
+                "theme": "Кино",
+                "value": 400,
+                "text": "В каком фильме звучит фраза 'Да пребудет с тобой Сила'?",
+                "answer": "Звездные войны",
+                "textEn": "In which film is the phrase 'May the Force be with you' spoken?",
+                "answerEn": "Star Wars",
+                "image": "star_wars.svg"
+            },
+            {
+                "theme": "Кино",
+                "value": 600,
+                "text": "Какой режиссер снял фильмы 'Начало' и 'Интерстеллар'?",
+                "answer": "Кристофер Нолан",
+                "textEn": "Which director made the films 'Inception' and 'Interstellar'?",
+                "answerEn": "Christopher Nolan"
+            },
+            {
+                "theme": "Кино",
+                "value": 800,
+                "text": "В каком году вышел первый фильм 'Звездные войны'?",
+                "answer": "1977",
+                "textEn": "In what year was the first 'Star Wars' film released?",
+                "answerEn": "1977"
+            },
+            {
+                "theme": "Кино",
+                "value": 1000,
+                "text": "Как называется первый полнометражный анимационный фильм Disney?",
+                "answer": "Белоснежка и семь гномов",
+                "textEn": "What is the name of the first full-length Disney animated film?",
+                "answerEn": "Snow White and the Seven Dwarfs"
+            },
+            {
+                "theme": "История",
+                "value": 200,
+                "text": "В каком году закончилась Вторая мировая война?",
+                "answer": "1945",
+                "textEn": "In what year did World War II end?",
+                "answerEn": "1945"
+            },
+            {
+                "theme": "История",
+                "value": 400,
+                "text": "Кто был первым президентом США?",
+                "answer": "Джордж Вашингтон",
+                "textEn": "Who was the first president of the United States?",
+                "answerEn": "George Washington"
+            },
+            {
+                "theme": "История",
+                "value": 600,
+                "text": "В каком году пала Берлинская стена?",
+                "answer": "1989",
+                "textEn": "In what year did the Berlin Wall fall?",
+                "answerEn": "1989"
+            },
+            {
+                "theme": "История",
+                "value": 800,
+                "text": "Кто был первым человеком, совершившим кругосветное путешествие?",
+                "answer": "Фернан Магеллан",
+                "textEn": "Who was the first person to circumnavigate the globe?",
+                "answerEn": "Ferdinand Magellan"
+            },
+            {
+                "theme": "История",
+                "value": 1000,
+                "text": "В каком году началась Первая мировая война?",
+                "answer": "1914",
+                "textEn": "In what year did World War I begin?",
+                "answerEn": "1914"
+            },
+            {
+                "theme": "Музыка",
+                "value": 200,
+                "text": "Какая группа известна песней 'Bohemian Rhapsody'?",
+                "answer": "Queen",
+                "textEn": "Which band is known for the song 'Bohemian Rhapsody'?",
+                "answerEn": "Queen",
+                "image": "crown.png"
+            },
+            {
+                "theme": "Музыка",
+                "value": 400,
+                "text": "Кто написал 'Лунную сонату'?",
+                "answer": "Людвиг ван Бетховен",
+                "textEn": "Who composed the 'Moonlight Sonata'?",
+                "answerEn": "Ludwig van Beethoven"
+            },
+            {
+                "theme": "Музыка",
+                "value": 600,
+                "text": "Какой музыкальный инструмент имеет 88 клавиш?",
+                "answer": "Фортепиано",
+                "textEn": "Which musical instrument has 88 keys?",
+                "answerEn": "Piano",
+                "image": "piano.png"
+            },
+            {
+                "theme": "Музыка",
+                "value": 800,
+                "text": "Как называется высшая награда в музыкальной индустрии США?",
+                "answer": "Грэмми",
+                "textEn": "What is the highest award in the US music industry called?",
+                "answerEn": "Grammy"
+            },
+            {
+                "theme": "Музыка",
+                "value": 1000,
+                "text": "Из скольких нот состоит музыкальная гамма?",
+                "answer": "7",
+                "textEn": "How many notes are in a musical scale?",
+                "answerEn": "7"
+            },
+            {
+                "theme": "Спорт",
+                "value": 200,
+                "text": "Сколько игроков в футбольной команде на поле?",
+                "answer": "11",
+                "textEn": "How many players are on a football (soccer) team on the field?",
+                "answerEn": "11",
+                "image": "football.png"
+            },
+            {
+                "theme": "Спорт",
+                "value": 400,
+                "text": "Какой вид спорта называют 'королевой спорта'?",
+                "answer": "Легкая атлетика",
+                "textEn": "Which sport is called the 'queen of sports'?",
+                "answerEn": "Track and field"
+            },
+            {
+                "theme": "Спорт",
+                "value": 600,
+                "text": "В какой стране зародился хоккей?",
+                "answer": "Канада",
+                "textEn": "In which country did ice hockey originate?",
+                "answerEn": "Canada"
+            },
+            {
+                "theme": "Спорт",
+                "value": 800,
+                "text": "В каком виде спорта используется клюшка и шайба?",
+                "answer": "Хоккей",
+                "textEn": "In which sport are a stick and a puck used?",
+                "answerEn": "Ice hockey"
+            },
+            {
+                "theme": "Спорт",
+                "value": 1000,
+                "text": "В каком году состоялись первые современные Олимпийские игры?",
+                "answer": "1896",
+                "textEn": "In what year were the first modern Olympic Games held?",
+                "answerEn": "1896"
+            },
+            {
+                "theme": "Литература",
+                "value": 200,
+                "text": "Кто написал 'Войну и мир'?",
+                "answer": "Лев Толстой",
+                "textEn": "Who wrote 'War and Peace'?",
+                "answerEn": "Leo Tolstoy",
+                "image": "book.png"
+            },
+            {
+                "theme": "Литература",
+                "value": 400,
+                "text": "Как звали главную героиню романа 'Гарри Поттер'?",
+                "answer": "Гермиона Грейнджер",
+                "textEn": "What was the name of the main female character in the 'Harry Potter' novels?",
+                "answerEn": "Hermione Granger"
+            },
+            {
+                "theme": "Литература",
+                "value": 600,
+                "text": "Кто написал 'Евгений Онегин'?",
+                "answer": "Александр Пушкин",
+                "textEn": "Who wrote 'Eugene Onegin'?",
+                "answerEn": "Alexander Pushkin",
+                "image": "quill.png"
+            },
+            {
+                "theme": "Литература",
+                "value": 800,
+                "text": "Как называется первый роман Достоевского?",
+                "answer": "Бедные люди",
+                "textEn": "What is the title of Dostoevsky's first novel?",
+                "answerEn": "Poor Folk"
+            },
+            {
+                "theme": "Литература",
+                "value": 1000,
+                "text": "Как зовут главного героя романа 'Преступление и наказание'?",
+                "answer": "Родион Раскольников",
+                "textEn": "What is the name of the main character in the novel 'Crime and Punishment'?",
+                "answerEn": "Rodion Raskolnikov"
+            }
+        ],
+        "specialQuestions": {
+            "catInBag": [
+                {
+                    "theme": "Космос",
+                    "text": "Кто был первым человеком в космосе?",
+                    "answer": "Юрий Гагарин",
+                    "textEn": "Who was the first person in space?",
+                    "answerEn": "Yuri Gagarin"
+                },
+                {
+                    "theme": "История",
+                    "text": "Как звали последнего русского царя?",
+                    "answer": "Николай II",
+                    "textEn": "What was the name of the last Russian tsar?",
+                    "answerEn": "Nicholas II"
+                }
+            ],
+            "auction": [
+                {
+                    "theme": "Кино",
+                    "text": "Кто сыграл Железного Человека в киновселенной Marvel?",
+                    "answer": "Роберт Дауни младший",
+                    "textEn": "Who played Iron Man in the Marvel Cinematic Universe?",
+                    "answerEn": "Robert Downey Jr."
+                },
+                {
+                    "theme": "История",
+                    "text": "В каком году была основана Российская империя?",
+                    "answer": "1721",
+                    "textEn": "In what year was the Russian Empire founded?",
+                    "answerEn": "1721"
+                }
+            ],
+            "balancing": [
+                {
+                    "theme": "Космос",
+                    "text": "Какая планета известна как 'Красная планета'?",
+                    "answer": "Марс",
+                    "textEn": "Which planet is known as the 'Red Planet'?",
+                    "answerEn": "Mars"
+                },
+                {
+                    "theme": "Спорт",
+                    "text": "Кто выиграл больше всего титулов Формулы-1?",
+                    "answer": "Льюис Хэмилтон",
+                    "textEn": "Who has won the most Formula 1 titles?",
+                    "answerEn": "Lewis Hamilton"
+                }
+            ]
+        }
+    },
+    "final": {
+        "themes": [
+            {
+                "name": "Изобретения",
+                "nameEn": "Inventions",
+                "questions": [
+                    {
+                        "text": "Кто изобрел лампочку?",
+                        "answer": "Томас Эдисон",
+                        "textEn": "Who invented the light bulb?",
+                        "answerEn": "Thomas Edison"
+                    },
+                    {
+                        "text": "Кто изобрел телефон?",
+                        "answer": "Александр Грэм Белл",
+                        "textEn": "Who invented the telephone?",
+                        "answerEn": "Alexander Graham Bell"
+                    },
+                    {
+                        "text": "В каком году братья Райт совершили первый полет на самолете?",
+                        "answer": "1903",
+                        "textEn": "In what year did the Wright brothers make their first airplane flight?",
+                        "answerEn": "1903"
+                    },
+                    {
+                        "text": "Кто изобрел первый практический паровой двигатель?",
+                        "answer": "Джеймс Уатт",
+                        "textEn": "Who invented the first practical steam engine?",
+                        "answerEn": "James Watt"
+                    }
+                ]
+            },
+            {
+                "name": "География",
+                "nameEn": "Geography",
+                "questions": [
+                    {
+                        "text": "Какой самый большой океан на Земле?",
+                        "answer": "Тихий океан",
+                        "textEn": "What is the largest ocean on Earth?",
+                        "answerEn": "Pacific Ocean"
+                    },
+                    {
+                        "text": "Какая самая длинная река в мире?",
+                        "answer": "Амазонка",
+                        "textEn": "What is the longest river in the world?",
+                        "answerEn": "Amazon"
+                    },
+                    {
+                        "text": "Какая страна имеет самое большое количество часовых поясов?",
+                        "answer": "Франция",
+                        "textEn": "Which country has the most time zones?",
+                        "answerEn": "France"
+                    },
+                    {
+                        "text": "Какое государство является самым маленьким по площади в мире?",
+                        "answer": "Ватикан",
+                        "textEn": "What is the smallest country in the world by area?",
+                        "answerEn": "Vatican City"
+                    }
+                ]
+            },
+            {
+                "name": "Наука",
+                "nameEn": "Science",
+                "questions": [
+                    {
+                        "text": "Сколько планет в Солнечной системе?",
+                        "answer": "8",
+                        "textEn": "How many planets are in the Solar System?",
+                        "answerEn": "8"
+                    },
+                    {
+                        "text": "Как называется теория, объясняющая происхождение Вселенной?",
+                        "answer": "Теория Большого взрыва",
+                        "textEn": "What is the theory that explains the origin of the Universe called?",
+                        "answerEn": "The Big Bang Theory"
+                    },
+                    {
+                        "text": "Кто предложил специальную теорию относительности?",
+                        "answer": "Альберт Эйнштейн",
+                        "textEn": "Who proposed the special theory of relativity?",
+                        "answerEn": "Albert Einstein"
+                    },
+                    {
+                        "text": "Как называется элементарная частица, которая была обнаружена в 2012 году в ЦЕРН?",
+                        "answer": "Бозон Хиггса",
+                        "textEn": "What is the elementary particle that was discovered in 2012 at CERN called?",
+                        "answerEn": "Higgs boson"
+                    }
+                ]
+            },
+            {
+                "name": "Архитектура",
+                "nameEn": "Architecture",
+                "questions": [
+                    {
+                        "text": "В каком городе находится Эйфелева башня?",
+                        "answer": "Париж",
+                        "textEn": "In which city is the Eiffel Tower located?",
+                        "answerEn": "Paris"
+                    },
+                    {
+                        "text": "В каком городе находится Колизей?",
+                        "answer": "Рим",
+                        "textEn": "In which city is the Colosseum located?",
+                        "answerEn": "Rome"
+                    },
+                    {
+                        "text": "Кто был главным архитектором собора Святого Петра в Ватикане?",
+                        "answer": "Микеланджело",
+                        "textEn": "Who was the chief architect of St. Peter's Basilica in Vatican City?",
+                        "answerEn": "Michelangelo"
+                    },
+                    {
+                        "text": "В каком году началось строительство Саграда Фамилия в Барселоне?",
+                        "answer": "1882",
+                        "textEn": "In what year did construction of the Sagrada Família in Barcelona begin?",
+                        "answerEn": "1882"
+                    }
+                ]
+            },
+            {
+                "name": "Технологии",
+                "nameEn": "Technology",
+                "questions": [
+                    {
+                        "text": "Как называется самая популярная социальная сеть в мире?",
+                        "answer": "Facebook",
+                        "textEn": "What is the most popular social network in the world called?",
+                        "answerEn": "Facebook"
+                    },
+                    {
+                        "text": "Кто основал компанию Apple вместе со Стивом Джобсом?",
+                        "answer": "Стив Возняк",
+                        "textEn": "Who co-founded Apple alongside Steve Jobs?",
+                        "answerEn": "Steve Wozniak"
+                    },
+                    {
+                        "text": "В каком году была запущена первая версия операционной системы Windows?",
+                        "answer": "1985",
+                        "textEn": "In what year was the first version of the Windows operating system released?",
+                        "answerEn": "1985"
+                    },
+                    {
+                        "text": "Кто считается создателем Всемирной паутины (WWW)?",
+                        "answer": "Тим Бернерс-Ли",
+                        "textEn": "Who is considered the creator of the World Wide Web (WWW)?",
+                        "answerEn": "Tim Berners-Lee"
+                    }
+                ]
+            },
+            {
+                "name": "Древние цивилизации",
+                "nameEn": "Ancient Civilizations",
+                "questions": [
+                    {
+                        "text": "В какой стране были построены пирамиды?",
+                        "answer": "Египет",
+                        "textEn": "In which country were the pyramids built?",
+                        "answerEn": "Egypt"
+                    },
+                    {
+                        "text": "Как называлась столица Древнего Рима?",
+                        "answer": "Рим",
+                        "textEn": "What was the capital of Ancient Rome called?",
+                        "answerEn": "Rome"
+                    },
+                    {
+                        "text": "Какая древняя цивилизация изобрела иероглифическую письменность?",
+                        "answer": "Древний Египет",
+                        "textEn": "Which ancient civilization invented hieroglyphic writing?",
+                        "answerEn": "Ancient Egypt"
+                    },
+                    {
+                        "text": "В каком году пала Западная Римская империя?",
+                        "answer": "476",
+                        "textEn": "In what year did the Western Roman Empire fall?",
+                        "answerEn": "476"
+                    }
+                ]
+            }
+        ]
+    }
+}

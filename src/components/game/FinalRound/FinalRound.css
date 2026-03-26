@@ -1,0 +1,476 @@
+/* Карточка финального раунда */
+.final-round {
+    max-width: 700px;
+    min-width: 700px;
+    margin: 0 auto;
+    background: var(--color-form);
+    padding: var(--spacing-xl);
+    border-radius: 12px;
+    border: none;
+    border-top: 4px solid var(--color-card-border);
+    box-shadow: var(--card-box-shadow);
+    position: relative;
+}
+
+.final-round::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    pointer-events: none;
+    background-image: none;
+    opacity: 0.4;
+}
+
+.final-round.loading {
+    text-align: center;
+}
+
+/* Заголовок */
+.final-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+}
+
+.final-header h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--color-text);
+}
+
+.final-icon {
+    font-size: 2rem;
+    color: var(--color-highlight);
+}
+
+/* Тема финала */
+.final-theme {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    background: rgb(99, 102, 241, 8%);
+    border: 2px solid rgb(99, 102, 241, 30%);
+    border-radius: var(--radius);
+    position: relative;
+}
+
+.final-theme-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #4338ca;
+    margin-bottom: var(--spacing-xs);
+}
+
+.final-theme-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #3730a3;
+    margin: 0;
+}
+
+[data-theme="dark"] .final-theme-label,
+[data-theme="dark"] .final-theme-name {
+    color: #fff;
+}
+
+/* Этапы */
+.final-stage {
+    position: relative;
+    margin-bottom: var(--spacing-lg);
+}
+
+.final-instruction {
+    text-align: center;
+    font-size: 1.05rem;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Список игроков финала */
+.final-players {
+    display: flex;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.final-player {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.final-player.active {
+    box-shadow: 0 0 0 3px #ffdd2d;
+    transform: scale(1.05);
+}
+
+.final-player.done {
+    opacity: 0.6;
+}
+
+/* Цвета игроков */
+.final-player.player-badge-0 {
+    background: var(--player-0-bg-medium);
+    border-color: var(--player-0-border-medium);
+    color: var(--player-0-dark);
+}
+
+.final-player.player-badge-1 {
+    background: var(--player-1-bg-medium);
+    border-color: var(--player-1-border-medium);
+    color: var(--player-1-dark);
+}
+
+.final-player.player-badge-2 {
+    background: var(--player-2-bg-medium);
+    border-color: var(--player-2-border-medium);
+    color: var(--player-2-dark);
+}
+
+.final-player.player-badge-3 {
+    background: var(--player-3-bg-medium);
+    border-color: var(--player-3-border-medium);
+    color: var(--player-3-dark);
+}
+
+/* Белый цвет в темной теме */
+[data-theme="dark"] .final-player {
+    color: #fff;
+}
+
+/* Галочка "Готово" */
+.final-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: #16a34a;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.7rem;
+}
+
+/* Форма ставки */
+.final-bet-form {
+    padding: var(--spacing-lg);
+    background: rgb(217, 119, 6, 6%);
+    border: 1px solid rgb(217, 119, 6, 20%);
+    border-radius: var(--radius);
+    position: relative;
+}
+
+.final-current-player {
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.final-bet-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+}
+
+.final-input-row {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: center;
+}
+
+.final-input-row input {
+    flex: 1;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 1rem;
+    border: 2px solid #d97706;
+    border-radius: var(--radius);
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.final-input-row input:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgb(217, 119, 6, 30%);
+}
+
+/* Экран готовности */
+.final-ready-screen {
+    text-align: center;
+    padding: var(--spacing-xl);
+}
+
+.final-ready-screen .final-current-player {
+    font-size: 1.3rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.final-ready-screen .final-instruction {
+    color: var(--color-text);
+    font-size: 0.95rem;
+    margin-bottom: var(--spacing-xl);
+}
+
+/* Экран ответа */
+.final-answer-screen {
+    position: relative;
+}
+
+.final-answer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.final-answer-header p {
+    margin: 0;
+}
+
+/* Таймер */
+.final-round .timer-circle {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+}
+
+.final-round .timer-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.final-round .timer-track {
+    fill: none;
+    stroke: rgb(0, 0, 0, 8%);
+    stroke-width: 4;
+}
+
+.final-round .timer-progress {
+    fill: none;
+    stroke: var(--color-highlight);
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.final-round .timer-circle.urgent .timer-progress {
+    stroke: var(--color-danger);
+}
+
+.final-round .timer-circle.urgent .timer-number {
+    color: var(--color-danger);
+    animation: pulse-num 0.6s ease-in-out infinite alternate;
+}
+
+.final-round .timer-number {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--color-accent);
+}
+
+@keyframes pulse-num {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.15);
+    }
+}
+
+/* Вопрос и ответ */
+.final-round .question-text {
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.55;
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+}
+
+.final-round .answer-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.final-round .answer-form label {
+    font-weight: 600;
+}
+
+.final-round .answer-form input {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 1rem;
+    border: 2px solid var(--color-highlight);
+    border-radius: var(--radius);
+}
+
+.final-round .answer-form input:focus {
+    outline: none;
+    border-color: var(--color-highlight);
+    box-shadow: 0 0 0 2px rgb(255, 221, 45, 40%);
+}
+
+/* Dev mode */
+.final-round .dev-answer {
+    padding: var(--spacing-sm);
+    background: rgb(124, 58, 237, 10%);
+    border: 1px dashed var(--color-cat-in-bag);
+    border-radius: var(--radius);
+    color: var(--color-cat-in-bag);
+    font-size: 0.9rem;
+    margin-bottom: var(--spacing-md);
+}
+
+/* Правильный ответ */
+.final-correct-answer {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #16a34a;
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-md);
+    background: rgb(22, 163, 74, 8%);
+    border: 2px solid rgb(22, 163, 74, 30%);
+    border-radius: var(--radius);
+}
+
+[data-theme="dark"] .final-correct-answer {
+    color: #fff;
+}
+
+[data-theme="dark"] .final-correct-answer strong {
+    color: #fff;
+}
+
+/* Таблица результатов */
+.final-results-table {
+    margin-bottom: var(--spacing-xl);
+    border: 2px solid rgb(0, 0, 0, 10%);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.final-results-header,
+.final-results-row {
+    display: grid;
+    grid-template-columns: 2fr 3fr 1fr 1.5fr;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.final-results-header {
+    background: rgb(0, 0, 0, 5%);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--color-text);
+    letter-spacing: 0.5px;
+}
+
+.final-results-row {
+    border-top: 1px solid rgb(0, 0, 0, 10%);
+    align-items: center;
+}
+
+.final-results-row.player-badge-0 {
+    background: rgb(220, 38, 38, 4%);
+}
+
+.final-results-row.player-badge-1 {
+    background: rgb(37, 99, 235, 4%);
+}
+
+.final-results-row.player-badge-2 {
+    background: rgb(22, 163, 74, 4%);
+}
+
+.final-results-row.player-badge-3 {
+    background: rgb(234, 88, 12, 4%);
+}
+
+.final-results-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+    color: var(--color-accent);
+}
+
+.final-results-answer {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    overflow-wrap: break-word;
+}
+
+.final-correct-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: #16a34a;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+}
+
+.final-wrong-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: #dc2626;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+}
+
+.final-results-bet {
+    font-weight: 600;
+    text-align: center;
+}
+
+.final-results-delta {
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-align: center;
+}
+
+.final-results-delta.positive {
+    color: #16a34a;
+}
+
+.final-results-delta.negative {
+    color: #dc2626;
+}
+
+/* Центрирование кнопки завершения игры */
+.final-round .btn-primary {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}

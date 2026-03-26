@@ -1,0 +1,444 @@
+@keyframes screenAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* -- Карточка -- */
+.auction-screen {
+    max-width: 660px;
+    min-width: 660px;
+    margin: 0 auto;
+    background: var(--color-form);
+    padding: var(--spacing-xl);
+    border-radius: 12px;
+    border: none;
+    border-top: 4px solid #d97706;
+    box-shadow: var(--card-box-shadow);
+    position: relative;
+    animation: screenAppear 0.25s ease-out;
+}
+
+.auction-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    pointer-events: none;
+    background-image: none;
+    opacity: 0.4;
+}
+
+.auction-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+}
+
+.auction-header h2 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: var(--color-auction);
+}
+
+.auction-icon {
+    font-size: 1.8rem;
+    color: var(--color-auction);
+}
+
+.auction-step {
+    position: relative;
+    margin-bottom: var(--spacing-lg);
+}
+
+.auction-step p {
+    margin-bottom: var(--spacing-md);
+    font-size: 1.05rem;
+}
+
+.auction-info {
+    margin-bottom: var(--spacing-lg);
+}
+
+.current-bid {
+    font-size: 1.3rem;
+    color: var(--color-auction);
+}
+
+.all-in-badge {
+    display: inline-block;
+    margin-left: var(--spacing-sm);
+    padding: 2px 8px;
+    background: #ffdd2d;
+    color: #000;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 4px;
+}
+
+/* Список игроков */
+.auction-players {
+    display: flex;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Карточка игрока в аукционе (используем стили из QuestionScreen) */
+.auction-screen .player-badge {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius);
+    font-size: 0.92rem;
+    font-weight: 600;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.auction-screen .player-badge__row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: var(--color-text);
+}
+
+.auction-screen .player-badge__label {
+    font-weight: 400;
+    font-size: 1.1rem;
+    color: var(--color-accent);
+}
+
+.auction-screen .player-badge.active-bidder {
+    box-shadow:
+        0 0 0 3px var(--color-highlight),
+        0 0 8px rgb(255, 221, 45, 40%);
+}
+
+.auction-screen .player-badge.passed {
+    opacity: 0.5;
+    text-decoration: line-through;
+}
+
+.auction-screen .player-badge.eliminated {
+    opacity: 0.35;
+}
+
+/* Цвета игроков */
+.auction-screen .player-badge-0 {
+    background: var(--player-0-bg-medium);
+    border-color: var(--player-0-border-medium);
+    color: var(--player-0-dark);
+}
+
+.auction-screen .player-badge-1 {
+    background: var(--player-1-bg-medium);
+    border-color: var(--player-1-border-medium);
+    color: var(--player-1-dark);
+}
+
+.auction-screen .player-badge-2 {
+    background: var(--player-2-bg-medium);
+    border-color: var(--player-2-border-medium);
+    color: var(--player-2-dark);
+}
+
+.auction-screen .player-badge-3 {
+    background: var(--player-3-bg-medium);
+    border-color: var(--player-3-border-medium);
+    color: var(--player-3-dark);
+}
+
+/* Белый цвет в темной теме */
+[data-theme="dark"] .auction-screen .player-badge {
+    color: #fff;
+}
+
+/* Управление торгами */
+.bidder-controls {
+    padding: var(--spacing-md);
+    background: rgb(217, 119, 6, 6%);
+    border: 1px solid rgb(217, 119, 6, 20%);
+    border-radius: var(--radius);
+}
+
+.bidder-name {
+    margin-bottom: var(--spacing-md);
+}
+
+.bid-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+}
+
+.bid-row {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.bid-row input {
+    width: 140px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 1rem;
+    background: var(--color-input-bg);
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    color: var(--color-accent);
+}
+
+.bid-row input:focus {
+    outline: none;
+    border-color: #d97706;
+    background: var(--color-input-focus-bg);
+}
+
+.allin-choice p {
+    font-size: 0.95rem;
+    color: var(--color-text);
+}
+
+.bid-buttons {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+}
+
+/* Кнопки */
+.auction-screen .btn-primary {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-highlight);
+    border: 2px solid var(--color-highlight);
+    color: var(--color-text);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.auction-screen .btn-primary:hover {
+    filter: brightness(0.95);
+}
+
+.btn-allin {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: #d10000;
+    border: none;
+    color: #fff;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.btn-allin:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.btn-pass {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: transparent;
+    border: 2px solid var(--color-accent);
+    color: var(--color-accent);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-pass:hover {
+    background: rgb(0, 0, 0, 5%);
+}
+
+.auction-screen .btn-back {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-highlight);
+    border: 2px solid var(--color-highlight);
+    color: var(--color-text);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: var(--spacing-md);
+}
+
+.auction-screen .btn-back:hover {
+    filter: brightness(0.95);
+}
+
+/* Таймер */
+.auction-answer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.auction-answer-header p {
+    margin: 0;
+}
+
+.auction-screen .timer-circle {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+}
+
+.auction-screen .timer-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.auction-screen .timer-track {
+    fill: none;
+    stroke: rgb(0, 0, 0, 8%);
+    stroke-width: 4;
+}
+
+.auction-screen .timer-progress {
+    fill: none;
+    stroke: #d97706;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.auction-screen .timer-circle.urgent .timer-progress {
+    stroke: var(--color-danger);
+}
+
+.auction-screen .timer-circle.urgent .timer-number {
+    color: var(--color-danger);
+    animation: pulse-num 0.6s ease-in-out infinite alternate;
+}
+
+.auction-screen .timer-number {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--color-accent);
+}
+
+/* Вопрос и ответ */
+.auction-screen .question-text {
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.55;
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+}
+
+.auction-screen .answer-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+}
+
+.auction-screen .answer-form label {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.auction-screen .answer-form input {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 1rem;
+    background: var(--color-input-bg);
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    color: var(--color-accent);
+}
+
+.auction-screen .answer-form input:focus {
+    outline: none;
+    border-color: var(--color-highlight);
+    background: var(--color-input-focus-bg);
+    box-shadow: 0 0 0 2px rgb(255, 221, 45, 40%);
+}
+
+/* Результат */
+.auction-result {
+    text-align: center;
+    position: relative;
+}
+
+.auction-result .result-text {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+}
+
+.auction-result .result-text.correct {
+    color: var(--color-success);
+}
+
+.auction-result .result-text.wrong {
+    color: var(--color-danger);
+}
+
+.auction-result .result-correct-answer {
+    margin-bottom: var(--spacing-lg);
+    font-size: 1rem;
+}
+
+/* Ответ в dev-mode */
+.auction-screen .dev-answer {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: rgb(217, 119, 6, 10%);
+    border: 1px dashed #d97706;
+    border-radius: var(--radius);
+    margin-bottom: var(--spacing-md);
+    font-size: 0.9rem;
+    color: var(--color-auction);
+    position: relative;
+}
+
+/* Нет подходящих игроков */
+.auction-no-eligible {
+    text-align: center;
+    position: relative;
+}
+
+.auction-no-eligible .warning-text {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--player-0-base);
+    margin-bottom: var(--spacing-md);
+}
+
+.auction-no-eligible .auction-players {
+    justify-content: center;
+    margin: var(--spacing-lg) 0;
+}
+
+/* Один игрок */
+.auction-single-bidder {
+    text-align: center;
+    position: relative;
+}
+
+.auction-single-bidder p {
+    font-size: 1.05rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.auction-single-bidder .auction-players {
+    justify-content: center;
+    margin: var(--spacing-lg) 0;
+}

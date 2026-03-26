@@ -1,0 +1,321 @@
+.game-setup {
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: center;
+    background: var(--color-form);
+    padding: var(--spacing-xl) var(--spacing-xl) calc(var(--spacing-xl) + 4px);
+    border-radius: 12px;
+    border-top: 4px solid var(--color-card-border);
+    box-shadow: var(--card-box-shadow);
+    position: relative;
+}
+
+.game-setup::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    pointer-events: none;
+    background-image: none;
+    opacity: 0.4;
+}
+
+.game-setup h1 {
+    margin-bottom: var(--spacing-lg);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-accent);
+    position: relative;
+}
+
+.setup-intro {
+    margin-bottom: var(--spacing-xl);
+    color: var(--color-primary);
+    font-size: 1rem;
+    position: relative;
+}
+
+.player-count-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+}
+
+.player-count-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.player-count-buttons {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.player-count-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-primary);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.player-count-btn:hover {
+    border-color: var(--color-accent);
+    background: var(--color-highlight);
+}
+
+[data-theme="dark"] .player-count-btn:hover {
+    color: #000;
+}
+
+.player-count-btn.active {
+    background: var(--color-highlight);
+    color: var(--color-accent);
+    border-color: var(--color-highlight);
+    box-shadow: 0 0 0 2px rgb(255, 221, 45, 40%);
+}
+
+[data-theme="dark"] .player-count-btn.active {
+    color: #000;
+}
+
+.players-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+    position: relative;
+}
+
+.player-input {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+}
+
+.player-input label {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-accent);
+}
+
+.input-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.player-input input {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    padding-top: 1.25rem;
+    font-size: 1rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--color-input-bg);
+    color: var(--color-accent);
+    transition:
+        border-color 0.2s,
+        background 0.2s;
+}
+
+.player-input input:focus {
+    outline: none;
+    border: 1px solid var(--color-accent);
+}
+
+.player-input input::placeholder {
+    color: transparent;
+}
+
+.floating-label {
+    position: absolute;
+    left: var(--spacing-md);
+    pointer-events: none;
+    color: rgb(26, 21, 8, 50%);
+    font-size: 1rem;
+    transition:
+        top 0.2s,
+        transform 0.2s,
+        font-size 0.2s;
+}
+
+/* Floating label для темной темы */
+[data-theme="dark"] .floating-label {
+    color: rgb(226, 226, 232, 60%);
+}
+
+.player-input input:placeholder-shown ~ .floating-label {
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+}
+
+.player-input input:focus ~ .floating-label,
+.player-input input:not(:placeholder-shown) ~ .floating-label {
+    top: 0.2rem;
+    transform: none;
+    font-size: 0.75rem;
+}
+
+[data-theme="dark"] .player-input input:focus ~ .floating-label,
+[data-theme="dark"]
+    .player-input
+    input:not(:placeholder-shown)
+    ~ .floating-label {
+    color: rgb(226, 226, 232, 80%);
+}
+
+.player-key {
+    font-size: 16px;
+    color: var(--color-text);
+    margin-top: 0.5rem;
+}
+
+/* Игрок 1 - красный (R), только kbd */
+.player-key-0 {
+    color: var(--color-text);
+}
+
+.player-key-0 kbd {
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: inherit;
+    background: var(--player-0-base);
+    color: #fff;
+    border: 1px solid var(--player-0-dark);
+}
+
+/* Игрок 2 - синий (B), только kbd */
+.player-key-1 {
+    color: var(--color-text);
+}
+
+.player-key-1 kbd {
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: inherit;
+    background: var(--player-1-base);
+    color: #fff;
+    border: 1px solid var(--player-1-dark);
+}
+
+/* Игрок 3 - зелёный (G), только kbd */
+.player-key-2 {
+    color: var(--color-text);
+}
+
+.player-key-2 kbd {
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: inherit;
+    background: var(--player-2-base);
+    color: #fff;
+    border: 1px solid var(--player-2-dark);
+}
+
+.player-key-3 {
+    color: var(--color-text);
+}
+
+.player-key-3 kbd {
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: inherit;
+    background: var(--player-3-base);
+    color: #fff;
+    border: 1px solid var(--player-3-dark);
+}
+
+.btn-primary {
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--color-text);
+    background: var(--color-highlight);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: var(--color-highlight);
+}
+
+.errors-alert {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    padding: var(--spacing-md);
+    background: rgb(185, 28, 28, 10%);
+    border: 1px solid var(--color-danger);
+    border-radius: var(--radius);
+    position: relative;
+}
+
+[data-theme="dark"] .errors-alert {
+    background: rgb(229, 80, 80, 15%);
+}
+
+.errors-icon {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    margin-left: 20px;
+    color: var(--color-danger);
+}
+
+.errors {
+    flex: 1;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    color: var(--color-danger);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.errors li {
+    margin-bottom: 0.5rem;
+}
+
+.errors li:last-child {
+    margin-bottom: 0;
+}
+
+/* Профильный dropdown */
+.player-profile-select {
+    width: 100%;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-input-bg);
+    color: var(--color-primary);
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.player-profile-select:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}

@@ -1,0 +1,179 @@
+/* HostSidebar - правый сайдбар с чатом ведущего */
+.host-sidebar {
+    width: 260px;
+    height: var(--card-height);
+    flex-shrink: 0;
+    background: var(--color-form);
+    border-left: 4px solid var(--color-card-border);
+    display: flex;
+    flex-direction: column;
+    border-bottom-left-radius: var(--card-radius);
+    border-top-left-radius: var(--card-radius);
+    box-shadow: var(--card-box-shadow);
+    margin-top: var(--spacing-lg);
+}
+
+/* Шапка с аватаром и именем */
+.host-sidebar__header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.host-sidebar__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        var(--color-highlight) 0%,
+        var(--color-highlight) 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgb(0, 0, 0, 15%);
+}
+
+.host-sidebar__avatar-icon {
+    font-size: 20px;
+    color: #1a1508;
+}
+
+.host-sidebar__info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.host-sidebar__name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Анимация "говорит" */
+.host-sidebar__speaking {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: 4px;
+}
+
+.host-sidebar__speaking-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-highlight);
+    animation: hostDotPulse 1.2s ease-in-out infinite;
+}
+
+.host-sidebar__speaking-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.host-sidebar__speaking-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes hostDotPulse {
+    0%,
+    80%,
+    100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+
+    40% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* Область сообщений */
+.host-sidebar__messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--spacing-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.host-sidebar__empty {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    text-align: center;
+    padding: var(--spacing-lg) var(--spacing-md);
+    font-style: italic;
+}
+
+/* Сообщение ведущего */
+.host-msg {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    animation: hostMsgIn 0.3s ease-out;
+}
+
+@keyframes hostMsgIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.host-msg__bubble {
+    background: rgb(255, 221, 45, 80%);
+    border-radius: var(--radius) var(--radius) var(--radius) 2px;
+    padding: var(--spacing-xs) var(--spacing-sm);
+}
+
+[data-theme="dark"] .host-msg__bubble {
+    background: var(--color-highlight);
+}
+
+.host-msg__text {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--color-accent);
+    margin: 0;
+}
+
+[data-theme="dark"] .host-msg__text {
+    color: #1a1508;
+}
+
+.host-msg__time {
+    font-size: 0.65rem;
+    color: var(--color-text-muted);
+    padding-left: var(--spacing-xs);
+}
+
+/* Scrollbar styling */
+.host-sidebar__messages::-webkit-scrollbar {
+    width: 4px;
+}
+
+.host-sidebar__messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.host-sidebar__messages::-webkit-scrollbar-thumb {
+    background: rgb(128, 128, 128, 30%);
+    border-radius: 2px;
+}
+
+.host-sidebar__messages::-webkit-scrollbar-thumb:hover {
+    background: rgb(128, 128, 128, 50%);
+}
